@@ -62,6 +62,6 @@ jobs:
           - ubuntu-26.04
           - ubuntu-26.04-arm
         version:
-          - 5.0.11
+          - 6.0.0rc3
 name: mpi
 'on': workflow_dispatch
