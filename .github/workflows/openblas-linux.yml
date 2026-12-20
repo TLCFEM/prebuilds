@@ -1,16 +1,25 @@
+name: openblas-linux
+on:
+  workflow_dispatch:
+    inputs:
+      num_threads:
+        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
+        required: false
+        default: default
+        type: string
 env:
   ARCHIVE: ''
 jobs:
-  openblas:
+  openblas-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone OpenBLAS
+      - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
           repository: xianyi/OpenBLAS
           ref: v${{ matrix.version }}
           path: OpenBLAS-${{ matrix.version }}
-      - name: Compile
+      - name: Build and package
         env:
           NUM_THREADS: ${{ inputs.num_threads == 'default' && '12' || inputs.num_threads }}
         run: |
@@ -31,13 +40,13 @@ jobs:
           export ARCHIVE=OpenBLAS-${{ matrix.version }}-${{ matrix.os }}-${{ matrix.indexing }}.tar.gz
           echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
           tar czf ../$ARCHIVE lib*.*
-      - name: Upload
+      - name: Upload build artifact
         if: ${{ inputs.num_threads != 'default' }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARCHIVE }}
           path: ${{ env.ARCHIVE }}
-      - name: Release
+      - name: Upload release asset
         if: ${{ inputs.num_threads == 'default' }}
         uses: svenstaro/upload-release-action@v2
         with:
@@ -60,12 +69,3 @@ jobs:
           - ubuntu-26.04-arm
         version:
           - 0.3.34
-name: openblas-linux
-'on':
-  workflow_dispatch:
-    inputs:
-      num_threads:
-        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
-        required: false
-        default: default
-        type: string

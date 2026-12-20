@@ -20,16 +20,16 @@ jobs:
           ]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone
+      - name: Checkout appimage-builder
         uses: actions/checkout@v7
         with:
           repository: Frederic98/appimage-builder
-      - name: Python
+      - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: 3.11
           cache: "pip"
-      - name: Compile
+      - name: Build and package
         run: |
           python3 -c 'f="appimagebuilder/modules/prime/appimage_primer.py"; d=open(f).read().replace("\"xz\"", "\"gzip\""); open(f, "w").write(d)'
           pip install . pyinstaller
@@ -37,7 +37,7 @@ jobs:
           echo 'if __name__ == "__main__":' >> runner.py
           echo '    main()' >> runner.py
           pyinstaller --onefile --name appimage-builder-${{ matrix.os }} runner.py
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

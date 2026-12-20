@@ -1,10 +1,12 @@
+name: mpi-linux
+on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
-  mpich:
+  mpich-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Compile
+      - name: Build and package
         run: |
           export ARCHIVE=MPICH-${{ matrix.os }}.tar.gz
           echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
@@ -13,7 +15,7 @@ jobs:
           cd mpich-${{ matrix.version }} && ./configure --prefix=/MPICH
           make -j$(nproc) && sudo make install
           tar cvzf ../$ARCHIVE /MPICH
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ env.ARCHIVE }}
@@ -32,10 +34,10 @@ jobs:
           - ubuntu-26.04-arm
         version:
           - 5.0.1
-  openmpi:
+  openmpi-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Compile
+      - name: Build and package
         run: |
           export ARCHIVE=OpenMPI-${{ matrix.os }}.tar.gz
           echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
@@ -44,7 +46,7 @@ jobs:
           cd openmpi-${{ matrix.version }} && ./configure --prefix=/OpenMPI
           make -j$(nproc) && sudo make install
           tar cvzf ../$ARCHIVE /OpenMPI
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ env.ARCHIVE }}
@@ -63,5 +65,3 @@ jobs:
           - ubuntu-26.04-arm
         version:
           - 5.0.11
-name: mpi
-'on': workflow_dispatch

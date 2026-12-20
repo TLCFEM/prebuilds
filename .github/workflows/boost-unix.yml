@@ -1,11 +1,13 @@
+name: boost-unix
+on: workflow_dispatch
 env:
   version: 1.92.0
   version_underscore: "1_92_0"
 jobs:
-  boost-linux:
+  boost-unix:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Compile
+      - name: Build and package
         run: |
           wget -q https://archives.boost.io/release/${{ env.version }}/source/boost_${{ env.version_underscore }}.tar.gz
           tar xzf boost_${{ env.version_underscore }}.tar.gz
@@ -13,7 +15,7 @@ jobs:
           ./bootstrap.sh --prefix=../packing
           ./b2 --prefix=../packing --build-type=complete --layout=versioned install
           cd ../packing && tar cvzf ../boost-${{ env.version }}-${{ matrix.os }}.tar.gz ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: boost-${{ env.version }}-${{ matrix.os }}.tar.gz
@@ -34,5 +36,3 @@ jobs:
           - macos-26-large
           - macos-15-xlarge
           - macos-26-xlarge
-name: boost
-'on': workflow_dispatch

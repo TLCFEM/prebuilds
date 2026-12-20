@@ -1,20 +1,22 @@
+name: mimalloc-windows
+on: workflow_dispatch
 jobs:
-  mimalloc-win:
+  mimalloc-windows:
     runs-on: windows-2025
     steps:
       - if: matrix.archive == 'mimalloc-win-gcc.7z'
-        name: Clone
+        name: Checkout repository
         uses: actions/checkout@v7
       - if: matrix.archive == 'mimalloc-win-gcc.7z'
-        name: Setup WinLibs
+        name: Set up WinLibs
         uses: ./.github/actions/setup-winlibs
-      - name: Clone mimalloc
+      - name: Checkout mimalloc
         uses: actions/checkout@v7
         with:
           repository: microsoft/mimalloc
           ref: v3.5.3
           path: mimalloc
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir mimalloc-install && mkdir build && cd build
           if [ ${{ matrix.archive }} == 'mimalloc-win-gcc.7z' ]; then
@@ -28,7 +30,7 @@ jobs:
           cmake --build . --target install --config Release --parallel 4
           cd ../mimalloc-install && 7z a ../${{ matrix.archive }} ./*
         shell: bash
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ matrix.archive }}
@@ -41,5 +43,3 @@ jobs:
         archive:
           - mimalloc-win.7z
           - mimalloc-win-gcc.7z
-name: mimalloc-win
-'on': workflow_dispatch

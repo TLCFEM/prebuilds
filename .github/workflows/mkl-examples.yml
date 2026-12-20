@@ -4,7 +4,7 @@ jobs:
   mkl-examples:
     runs-on: ubuntu-slim
     steps:
-      - name: MKL
+      - name: Install Intel MKL and package examples
         run: |
           wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg > /dev/null
           echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list
@@ -12,7 +12,7 @@ jobs:
           sudo apt-get install intel-oneapi-mkl-devel-2023.0.0
           cd /opt/intel/oneapi/mkl/latest/examples
           tar czvf /home/runner/examples.tar.gz .
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

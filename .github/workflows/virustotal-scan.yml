@@ -1,10 +1,10 @@
-name: virustotal
+name: virustotal-scan
 on: workflow_dispatch
 jobs:
-  virustotal:
+  virustotal-scan:
     runs-on: ubuntu-latest
     steps:
-      - name: VirusTotal
+      - name: Scan latest release with VirusTotal
         uses: cssnr/virustotal-action@v2
         with:
           vt_api_key: ${{ secrets.VIRUSTOTAL_KEY }}

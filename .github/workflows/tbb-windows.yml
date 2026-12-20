@@ -1,18 +1,20 @@
+name: tbb-windows
+on: workflow_dispatch
 jobs:
-  tbb-win-gcc:
+  tbb-windows-mingw:
     runs-on: windows-2025
     steps:
-      - name: Clone
+      - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Setup WinLibs
+      - name: Set up WinLibs
         uses: ./.github/actions/setup-winlibs
-      - name: Clone oneTBB
+      - name: Checkout oneTBB
         uses: actions/checkout@v7
         with:
           repository: uxlfoundation/oneTBB
           ref: ${{ matrix.version }}
           path: oneTBB
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir build && cd build
           cmake -G "MinGW Makefiles" `
@@ -27,7 +29,7 @@ jobs:
           cmake --build . --target install --config Release --parallel 4
           cd ../tbb-win-gcc
           7z a ../tbb-${{ matrix.version }}-win-gcc.7z ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: tbb-${{ matrix.version }}-win-gcc.7z
@@ -41,23 +43,23 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
-  tbb-win-vs:
+  tbb-windows-msvc:
     runs-on: windows-2025
     steps:
-      - name: Clone oneTBB
+      - name: Checkout oneTBB
         uses: actions/checkout@v7
         with:
           repository: uxlfoundation/oneTBB
           ref: ${{ matrix.version }}
           path: oneTBB
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DTBB_TEST=OFF -DCMAKE_INSTALL_PREFIX=D:/a/prebuilds/prebuilds/tbb-win-vs ../oneTBB
           cmake --build . --target install --config Release --parallel 4
           cd ../tbb-win-vs
           7z a ../tbb-${{ matrix.version }}-win-vs.7z ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: tbb-${{ matrix.version }}-win-vs.7z
@@ -71,5 +73,3 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
-name: tbb-win
-"on": workflow_dispatch

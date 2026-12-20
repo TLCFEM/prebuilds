@@ -1,16 +1,25 @@
+name: openblas-windows
+on:
+  workflow_dispatch:
+    inputs:
+      num_threads:
+        default: default
+        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
+        required: false
+        type: string
 jobs:
-  openblas-win:
+  openblas-windows:
     runs-on: windows-2025
     steps:
-      - name: CMD
+      - name: Set up MSVC
         uses: TheMrMilchmann/setup-msvc-dev@v4
         with:
           arch: x64
-      - name: Clone
+      - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Setup WinLibs
+      - name: Set up WinLibs
         uses: ./.github/actions/setup-winlibs
-      - name: Clone OpenBLAS
+      - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
           repository: xianyi/OpenBLAS
@@ -18,7 +27,7 @@ jobs:
           path: OpenBLAS-${{ matrix.version }}
       - env:
           NUM_THREADS: ${{ inputs.num_threads == 'default' && '12' || inputs.num_threads }}
-        name: Compile
+        name: Build and package
         run: |
           cd OpenBLAS-${{ matrix.version }}
           C:/msys64/usr/bin/sed.exe -i "s@# CC = gcc@CC = D:/a/prebuilds/prebuilds/mingw64/bin/gcc.exe@g" Makefile.rule
@@ -38,13 +47,13 @@ jobs:
           cd exports && lib.exe /def:libopenblas.def /out:libopenblas.lib /machine:x64 && cd ..
           7z a ../OpenBLAS-${{ matrix.version }}-win-${{ matrix.indexing }}.7z libopenblas.* exports/*.*
       - if: ${{ inputs.num_threads != 'default' }}
-        name: Upload
+        name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
           name: OpenBLAS-${{ matrix.version }}-win-${{ matrix.indexing }}.7z
           path: OpenBLAS-${{ matrix.version }}-win-${{ matrix.indexing }}.7z
       - if: ${{ inputs.num_threads == 'default' }}
-        name: Release
+        name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: OpenBLAS-${{ matrix.version }}-win-${{ matrix.indexing }}.7z
@@ -58,12 +67,3 @@ jobs:
           - 32
         version:
           - 0.3.34
-name: openblas-win
-'on':
-  workflow_dispatch:
-    inputs:
-      num_threads:
-        default: default
-        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
-        required: false
-        type: string

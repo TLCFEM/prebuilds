@@ -14,13 +14,13 @@ jobs:
         version: [ 0.3.34 ]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone OpenBLAS
+      - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
           repository: xianyi/OpenBLAS
           ref: v${{ matrix.version }}
           path: OpenBLAS-${{ matrix.version }}
-      - name: Compile
+      - name: Build and package
         run: |
           cd OpenBLAS-${{ matrix.version }}
           sed -i '~' 's/# DYNAMIC_ARCH = 1/DYNAMIC_ARCH = 1/g' Makefile.rule
@@ -34,7 +34,7 @@ jobs:
           make CC=gcc-15 CXX=g++-15 FC=gfortran-15
           dyld_info -dependents libopenblas.dylib
           tar cvzf ../OpenBLAS-${{ matrix.version }}-${{ matrix.os }}.tar.gz lib*.*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

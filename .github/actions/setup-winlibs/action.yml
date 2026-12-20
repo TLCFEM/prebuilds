@@ -1,4 +1,4 @@
-name: Setup WinLibs
+name: Set up WinLibs
 description: Download and extract a WinLibs MinGW-w64 toolchain into mingw64
 inputs:
   version:
@@ -8,7 +8,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Download and extract WinLibs
+    - name: Install WinLibs
       shell: bash
       run: |
         version="${{ inputs.version }}"

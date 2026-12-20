@@ -1,22 +1,24 @@
+name: hdf5
+on: workflow_dispatch
 env:
   version: 2.2.0
 jobs:
   hdf5-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone HDF5
+      - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
           repository: HDFGroup/hdf5
           ref: ${{ env.version }}
           path: hdf5
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=../packing ../hdf5
           cmake --build . --target install --config Release --parallel
           cd ../packing && tar cvzf ../HDF5-${{ env.version }}-${{ matrix.os }}.tar.gz ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: HDF5-${{ env.version }}-${{ matrix.os }}.tar.gz
@@ -36,20 +38,20 @@ jobs:
   hdf5-macos:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone HDF5
+      - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
           repository: HDFGroup/hdf5
           ref: ${{ env.version }}
           path: hdf5
-      - name: Compile
+      - name: Build and package
         run: |
           export CC=gcc-15 && export CXX=g++-15 && export FC=gfortran-15
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=../packing ../hdf5
           cmake --build . --target install --config Release --parallel
           cd ../packing && tar cvzf ../HDF5-${{ env.version }}-${{ matrix.os }}.tar.gz ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: HDF5-${{ env.version }}-${{ matrix.os }}.tar.gz
@@ -64,22 +66,22 @@ jobs:
           - macos-26-large
           - macos-15-xlarge
           - macos-26-xlarge
-  hdf5-win:
+  hdf5-windows-msvc:
     runs-on: windows-2025
     steps:
-      - name: Clone HDF5
+      - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
           repository: HDFGroup/hdf5
           ref: ${{ env.version }}
           path: hdf5
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
           cmake --build . --target install --config Release --parallel
           cd ../packing && 7z a ../HDF5-${{ env.version }}-win.zip ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: HDF5-${{ env.version }}-win.zip
@@ -87,26 +89,26 @@ jobs:
           overwrite: true
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: latest
-  hdf5-win-gcc:
+  hdf5-windows-mingw:
     runs-on: windows-2025
     steps:
-      - name: Clone
+      - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Clone HDF5
+      - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
           repository: HDFGroup/hdf5
           ref: ${{ env.version }}
           path: hdf5
-      - name: Setup WinLibs
+      - name: Set up WinLibs
         uses: ./.github/actions/setup-winlibs
-      - name: Compile
+      - name: Build and package
         run: |
           mkdir packing && mkdir build && cd build
           cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/g++.exe -DCMAKE_Fortran_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/gfortran.exe -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
           cmake --build . --target install --config Release
           cd ../packing && 7z a ../HDF5-${{ env.version }}-win-gcc.zip ./*
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: HDF5-${{ env.version }}-win-gcc.zip
@@ -114,5 +116,3 @@ jobs:
           overwrite: true
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: latest
-name: hdf5
-'on': workflow_dispatch

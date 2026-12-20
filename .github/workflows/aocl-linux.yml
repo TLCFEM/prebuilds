@@ -1,23 +1,25 @@
+name: aocl-linux
+on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
-  aocl:
+  aocl-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout build config
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           path: prebuilds
-      - name: Clone
+      - name: Checkout AOCL
         uses: actions/checkout@v7
         with:
           repository: amd/aocl
           ref: 6.0.1
           path: aocl-source
-      - name: Setup
+      - name: Set archive name
         run: |
           echo "ARCHIVE=aocl-${{ matrix.os }}.tar.gz" >> "$GITHUB_ENV"
-      - name: Configure
+      - name: Configure AOCL
         run: |
           cd aocl-source
           cmake --preset aocl-linux-make-lp-ga-gcc-config \
@@ -32,11 +34,11 @@ jobs:
             -DENABLE_AOCL_OPENRNG=OFF \
             -DCMAKE_INSTALL_PREFIX="${{ github.workspace }}/aocl-source/aocl-install" \
             --fresh
-      - name: Build
+      - name: Build AOCL
         run: |
           cd aocl-source
           cmake --build build --config Release --target install
-      - name: Smoke test
+      - name: Run smoke test
         run: |
           gcc prebuilds/aocl-smoke.c -o smoke \
             -I"$PWD/aocl-source/aocl-install/include" \
@@ -44,11 +46,11 @@ jobs:
             -Wl,-rpath,"$PWD/aocl-source/aocl-install/lib" \
             -laocl -lm -fopenmp -lstdc++ -lgfortran
           ./smoke
-      - name: Create archive
+      - name: Package archive
         run: |
           cd aocl-source
           tar cvzf ../${{ env.ARCHIVE }} -C aocl-install .
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ env.ARCHIVE }}
@@ -61,5 +63,3 @@ jobs:
         os:
           - ubuntu-24.04
           - ubuntu-26.04
-name: aocl
-'on': workflow_dispatch

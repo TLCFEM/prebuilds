@@ -1,16 +1,18 @@
+name: mimalloc-unix
+on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
-  mimalloc:
+  mimalloc-unix:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone mimalloc
+      - name: Checkout mimalloc
         uses: actions/checkout@v7
         with:
           repository: microsoft/mimalloc
           ref: v3.5.3
           path: mimalloc
-      - name: Compile
+      - name: Build and package
         run: |
           export ARCHIVE=mimalloc-${{ matrix.os }}.tar.gz
           echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
@@ -19,7 +21,7 @@ jobs:
           cmake --build . --target install --config Release --parallel 4
           cd ..
           tar cvzf $ARCHIVE -C mimalloc-install .
-      - name: Release
+      - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ env.ARCHIVE }}
@@ -40,5 +42,3 @@ jobs:
           - ubuntu-24.04
           - ubuntu-26.04-arm
           - ubuntu-26.04
-name: mimalloc
-'on': workflow_dispatch
