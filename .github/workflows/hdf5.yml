@@ -4,8 +4,6 @@ jobs:
   hdf5-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone
-        uses: actions/checkout@v7
       - name: Clone HDF5
         uses: actions/checkout@v7
         with:
@@ -38,8 +36,6 @@ jobs:
   hdf5-macos:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone
-        uses: actions/checkout@v7
       - name: Clone HDF5
         uses: actions/checkout@v7
         with:
@@ -71,8 +67,6 @@ jobs:
   hdf5-win:
     runs-on: windows-2025
     steps:
-      - name: Clone
-        uses: actions/checkout@v7
       - name: Clone HDF5
         uses: actions/checkout@v7
         with:

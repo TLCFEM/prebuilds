@@ -5,8 +5,6 @@ jobs:
   boost-linux:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Clone
-        uses: actions/checkout@v7
       - name: Compile
         run: |
           wget -q https://archives.boost.io/release/${{ env.version }}/source/boost_${{ env.version_underscore }}.tar.gz

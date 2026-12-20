@@ -2,7 +2,8 @@ jobs:
   mimalloc-win:
     runs-on: windows-2025
     steps:
-      - name: Clone
+      - if: matrix.archive == 'mimalloc-win-gcc.7z'
+        name: Clone
         uses: actions/checkout@v7
       - if: matrix.archive == 'mimalloc-win-gcc.7z'
         name: Setup WinLibs
