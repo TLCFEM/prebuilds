@@ -14,10 +14,15 @@ jobs:
         version: [ 0.3.34 ]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Clone OpenBLAS
+        uses: actions/checkout@v7
+        with:
+          repository: xianyi/OpenBLAS
+          ref: v${{ matrix.version }}
+          path: OpenBLAS-${{ matrix.version }}
       - name: Compile
         run: |
-          wget -q https://github.com/xianyi/OpenBLAS/releases/download/v${{ matrix.version }}/OpenBLAS-${{ matrix.version }}.tar.gz
-          tar xf OpenBLAS-${{ matrix.version }}.tar.gz && rm OpenBLAS-${{ matrix.version }}.tar.gz && cd OpenBLAS-${{ matrix.version }}
+          cd OpenBLAS-${{ matrix.version }}
           sed -i '~' 's/# DYNAMIC_ARCH = 1/DYNAMIC_ARCH = 1/g' Makefile.rule
           sed -i '~' 's/# BINARY=64/BINARY=64/g' Makefile.rule
           sed -i '~' 's/# USE_THREAD = 0/USE_THREAD = 1/g' Makefile.rule

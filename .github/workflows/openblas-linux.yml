@@ -4,10 +4,12 @@ jobs:
   openblas:
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Download
-        run: |
-          wget -q https://github.com/xianyi/OpenBLAS/releases/download/v${{ matrix.version }}/OpenBLAS-${{ matrix.version }}.tar.gz
-          tar xf OpenBLAS-${{ matrix.version }}.tar.gz && rm OpenBLAS-${{ matrix.version }}.tar.gz
+      - name: Clone OpenBLAS
+        uses: actions/checkout@v7
+        with:
+          repository: xianyi/OpenBLAS
+          ref: v${{ matrix.version }}
+          path: OpenBLAS-${{ matrix.version }}
       - name: Compile
         env:
           NUM_THREADS: ${{ inputs.num_threads == 'default' && '12' || inputs.num_threads }}
