@@ -6,9 +6,14 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup WinLibs
         uses: ./.github/actions/setup-winlibs
+      - name: Clone oneTBB
+        uses: actions/checkout@v7
+        with:
+          repository: uxlfoundation/oneTBB
+          ref: ${{ matrix.version }}
+          path: oneTBB
       - name: Compile
         run: |
-          git clone --depth 1 --branch ${{ matrix.version }} https://github.com/uxlfoundation/oneTBB.git
           mkdir build && cd build
           cmake -G "MinGW Makefiles" `
           -DCMAKE_CXX_FLAGS="-D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000002" `
@@ -39,9 +44,14 @@ jobs:
   tbb-win-vs:
     runs-on: windows-2025
     steps:
+      - name: Clone oneTBB
+        uses: actions/checkout@v7
+        with:
+          repository: uxlfoundation/oneTBB
+          ref: ${{ matrix.version }}
+          path: oneTBB
       - name: Compile
         run: |
-          git clone --depth 1 --branch ${{ matrix.version }} https://github.com/uxlfoundation/oneTBB.git
           mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DTBB_TEST=OFF -DCMAKE_INSTALL_PREFIX=D:/a/prebuilds/prebuilds/tbb-win-vs ../oneTBB
           cmake --build . --target install --config Release --parallel 4

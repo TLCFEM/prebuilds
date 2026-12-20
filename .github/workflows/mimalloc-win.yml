@@ -7,9 +7,14 @@ jobs:
       - if: matrix.archive == 'mimalloc-win-gcc.7z'
         name: Setup WinLibs
         uses: ./.github/actions/setup-winlibs
+      - name: Clone mimalloc
+        uses: actions/checkout@v7
+        with:
+          repository: microsoft/mimalloc
+          ref: v3.5.3
+          path: mimalloc
       - name: Compile
         run: |
-          git clone --depth 1 --branch v3.5.3 https://github.com/microsoft/mimalloc.git
           mkdir mimalloc-install && mkdir build && cd build
           if [ ${{ matrix.archive }} == 'mimalloc-win-gcc.7z' ]; then
             export CC=D:/a/prebuilds/prebuilds/mingw64/bin/gcc.exe && \

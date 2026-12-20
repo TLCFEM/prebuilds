@@ -6,9 +6,14 @@ jobs:
     steps:
       - name: Clone
         uses: actions/checkout@v7
+      - name: Clone HDF5
+        uses: actions/checkout@v7
+        with:
+          repository: HDFGroup/hdf5
+          ref: ${{ env.version }}
+          path: hdf5
       - name: Compile
         run: |
-          git clone --branch ${{ env.version }} --depth 1 https://github.com/HDFGroup/hdf5.git
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=../packing ../hdf5
           cmake --build . --target install --config Release --parallel
@@ -35,10 +40,15 @@ jobs:
     steps:
       - name: Clone
         uses: actions/checkout@v7
+      - name: Clone HDF5
+        uses: actions/checkout@v7
+        with:
+          repository: HDFGroup/hdf5
+          ref: ${{ env.version }}
+          path: hdf5
       - name: Compile
         run: |
           export CC=gcc-15 && export CXX=g++-15 && export FC=gfortran-15
-          git clone --branch ${{ env.version }} --depth 1 https://github.com/HDFGroup/hdf5.git
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=../packing ../hdf5
           cmake --build . --target install --config Release --parallel
@@ -63,9 +73,14 @@ jobs:
     steps:
       - name: Clone
         uses: actions/checkout@v7
+      - name: Clone HDF5
+        uses: actions/checkout@v7
+        with:
+          repository: HDFGroup/hdf5
+          ref: ${{ env.version }}
+          path: hdf5
       - name: Compile
         run: |
-          git clone --branch ${{ env.version }} --depth 1 https://github.com/HDFGroup/hdf5.git
           mkdir packing && mkdir build && cd build
           cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
           cmake --build . --target install --config Release --parallel
@@ -83,11 +98,16 @@ jobs:
     steps:
       - name: Clone
         uses: actions/checkout@v7
+      - name: Clone HDF5
+        uses: actions/checkout@v7
+        with:
+          repository: HDFGroup/hdf5
+          ref: ${{ env.version }}
+          path: hdf5
       - name: Setup WinLibs
         uses: ./.github/actions/setup-winlibs
       - name: Compile
         run: |
-          git clone --branch ${{ env.version }} --depth 1 https://github.com/HDFGroup/hdf5.git
           mkdir packing && mkdir build && cd build
           cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/g++.exe -DCMAKE_Fortran_COMPILER=D:/a/prebuilds/prebuilds/mingw64/bin/gfortran.exe -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
           cmake --build . --target install --config Release
