@@ -1,25 +1,19 @@
-name: openblas-alpine
-on: workflow_dispatch
 env:
-  ARCHIVE: ""
+  ARCHIVE: ''
 jobs:
   openblas-alpine:
-    strategy:
-      matrix:
-        version: [ 0.3.34 ]
-        indexing: [ 32, 64 ]
-    runs-on: ubuntu-24.04
     container:
       image: alpine:latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Install build dependencies
         run: apk add --no-cache build-base gfortran perl tar linux-headers git gcompat
       - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
-          repository: xianyi/OpenBLAS
-          ref: v${{ matrix.version }}
           path: OpenBLAS-${{ matrix.version }}
+          ref: v${{ matrix.version }}
+          repository: xianyi/OpenBLAS
       - name: Build and package
         run: |
           cd OpenBLAS-${{ matrix.version }}
@@ -42,8 +36,17 @@ jobs:
       - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: ${{ env.ARCHIVE }}
           asset_name: ${{ env.ARCHIVE }}
-          tag: latest
+          file: ${{ env.ARCHIVE }}
           overwrite: true
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: latest
+    strategy:
+      matrix:
+        indexing:
+          - 32
+          - 64
+        version:
+          - 0.3.34
+name: openblas-alpine
+'on': workflow_dispatch

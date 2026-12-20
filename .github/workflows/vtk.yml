@@ -1,5 +1,3 @@
-name: vtk
-on: workflow_dispatch
 env:
   major: '9'
   minor: '7'
@@ -119,3 +117,5 @@ jobs:
           overwrite: true
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: latest
+name: vtk
+'on': workflow_dispatch

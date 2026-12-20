@@ -1,15 +1,13 @@
-name: Set up WinLibs
 description: Download and extract a WinLibs MinGW-w64 toolchain into mingw64
 inputs:
   version:
+    default: 15.3.0posix-14.0.0-ucrt-r1
     description: WinLibs release tag (e.g. 15.3.0posix-14.0.0-ucrt-r1)
     required: false
-    default: 15.3.0posix-14.0.0-ucrt-r1
+name: Set up WinLibs
 runs:
-  using: composite
   steps:
     - name: Install WinLibs
-      shell: bash
       run: |
         version="${{ inputs.version }}"
         if [[ "$version" =~ ^([0-9.]+)posix-([0-9.]+)-ucrt-(r[0-9]+)$ ]]; then
@@ -23,3 +21,5 @@ runs:
         archive="winlibs-x86_64-posix-seh-gcc-${gcc}-mingw-w64ucrt-${mingw}-${revision}.7z"
         C:/msys64/usr/bin/wget.exe -q "https://github.com/brechtsanders/winlibs_mingw/releases/download/${version}/${archive}"
         7z x "$archive"
+      shell: bash
+  using: composite

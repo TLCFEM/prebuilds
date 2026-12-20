@@ -1,5 +1,3 @@
-name: mkl-examples
-on: workflow_dispatch
 jobs:
   mkl-examples:
     runs-on: ubuntu-slim
@@ -15,8 +13,10 @@ jobs:
       - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: /home/runner/examples.tar.gz
           asset_name: mkl.examples.tar.gz
-          tag: latest
+          file: /home/runner/examples.tar.gz
           overwrite: true
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: latest
+name: mkl-examples
+'on': workflow_dispatch

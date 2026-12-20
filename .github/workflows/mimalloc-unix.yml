@@ -1,5 +1,3 @@
-name: mimalloc-unix
-on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
@@ -9,9 +7,9 @@ jobs:
       - name: Checkout mimalloc
         uses: actions/checkout@v7
         with:
-          repository: microsoft/mimalloc
-          ref: v3.5.3
           path: mimalloc
+          ref: v3.5.3
+          repository: microsoft/mimalloc
       - name: Build and package
         run: |
           export ARCHIVE=mimalloc-${{ matrix.os }}.tar.gz
@@ -42,3 +40,5 @@ jobs:
           - ubuntu-24.04
           - ubuntu-26.04-arm
           - ubuntu-26.04
+name: mimalloc-unix
+'on': workflow_dispatch

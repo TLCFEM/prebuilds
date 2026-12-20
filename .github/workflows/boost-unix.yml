@@ -1,8 +1,6 @@
-name: boost-unix
-on: workflow_dispatch
 env:
   version: 1.92.0
-  version_underscore: "1_92_0"
+  version_underscore: 1_92_0
 jobs:
   boost-unix:
     runs-on: ${{ matrix.os }}
@@ -36,3 +34,5 @@ jobs:
           - macos-26-large
           - macos-15-xlarge
           - macos-26-xlarge
+name: boost-unix
+'on': workflow_dispatch

@@ -1,5 +1,3 @@
-name: mimalloc-windows
-on: workflow_dispatch
 jobs:
   mimalloc-windows:
     runs-on: windows-2025
@@ -13,9 +11,9 @@ jobs:
       - name: Checkout mimalloc
         uses: actions/checkout@v7
         with:
-          repository: microsoft/mimalloc
-          ref: v3.5.3
           path: mimalloc
+          ref: v3.5.3
+          repository: microsoft/mimalloc
       - name: Build and package
         run: |
           mkdir mimalloc-install && mkdir build && cd build
@@ -43,3 +41,5 @@ jobs:
         archive:
           - mimalloc-win.7z
           - mimalloc-win-gcc.7z
+name: mimalloc-windows
+'on': workflow_dispatch

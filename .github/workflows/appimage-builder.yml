@@ -1,23 +1,5 @@
-name: appimage-builder
-on: workflow_dispatch
 jobs:
   appimage-builder:
-    strategy:
-      matrix:
-        os:
-          [
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
-            ubuntu-24.04,
-            ubuntu-24.04-arm,
-            ubuntu-26.04,
-            ubuntu-26.04-arm,
-            macos-15-large,
-            macos-15-xlarge,
-            macos-26-large,
-            macos-26-xlarge,
-            windows-2025,
-          ]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout appimage-builder
@@ -27,8 +9,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
+          cache: pip
           python-version: 3.11
-          cache: "pip"
       - name: Build and package
         run: |
           python3 -c 'f="appimagebuilder/modules/prime/appimage_primer.py"; d=open(f).read().replace("\"xz\"", "\"gzip\""); open(f, "w").write(d)'
@@ -40,8 +22,24 @@ jobs:
       - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: dist/appimage-builder-${{ matrix.os }}*
           file_glob: true
-          tag: latest
           overwrite: true
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: latest
+    strategy:
+      matrix:
+        os:
+          - ubuntu-22.04
+          - ubuntu-22.04-arm
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - ubuntu-26.04
+          - ubuntu-26.04-arm
+          - macos-15-large
+          - macos-15-xlarge
+          - macos-26-large
+          - macos-26-xlarge
+          - windows-2025
+name: appimage-builder
+'on': workflow_dispatch

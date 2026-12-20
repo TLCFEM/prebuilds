@@ -1,5 +1,3 @@
-name: hdf5
-on: workflow_dispatch
 env:
   version: 2.2.0
 jobs:
@@ -9,9 +7,9 @@ jobs:
       - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
-          repository: HDFGroup/hdf5
-          ref: ${{ env.version }}
           path: hdf5
+          ref: ${{ env.version }}
+          repository: HDFGroup/hdf5
       - name: Build and package
         run: |
           mkdir packing && mkdir build && cd build
@@ -41,9 +39,9 @@ jobs:
       - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
-          repository: HDFGroup/hdf5
-          ref: ${{ env.version }}
           path: hdf5
+          ref: ${{ env.version }}
+          repository: HDFGroup/hdf5
       - name: Build and package
         run: |
           export CC=gcc-15 && export CXX=g++-15 && export FC=gfortran-15
@@ -66,29 +64,6 @@ jobs:
           - macos-26-large
           - macos-15-xlarge
           - macos-26-xlarge
-  hdf5-windows-msvc:
-    runs-on: windows-2025
-    steps:
-      - name: Checkout HDF5
-        uses: actions/checkout@v7
-        with:
-          repository: HDFGroup/hdf5
-          ref: ${{ env.version }}
-          path: hdf5
-      - name: Build and package
-        run: |
-          mkdir packing && mkdir build && cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
-          cmake --build . --target install --config Release --parallel
-          cd ../packing && 7z a ../HDF5-${{ env.version }}-win.zip ./*
-      - name: Upload release asset
-        uses: svenstaro/upload-release-action@v2
-        with:
-          asset_name: HDF5-${{ env.version }}-win.zip
-          file: HDF5-${{ env.version }}-win.zip
-          overwrite: true
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          tag: latest
   hdf5-windows-mingw:
     runs-on: windows-2025
     steps:
@@ -97,9 +72,9 @@ jobs:
       - name: Checkout HDF5
         uses: actions/checkout@v7
         with:
-          repository: HDFGroup/hdf5
-          ref: ${{ env.version }}
           path: hdf5
+          ref: ${{ env.version }}
+          repository: HDFGroup/hdf5
       - name: Set up WinLibs
         uses: ./.github/actions/setup-winlibs
       - name: Build and package
@@ -116,3 +91,28 @@ jobs:
           overwrite: true
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: latest
+  hdf5-windows-msvc:
+    runs-on: windows-2025
+    steps:
+      - name: Checkout HDF5
+        uses: actions/checkout@v7
+        with:
+          path: hdf5
+          ref: ${{ env.version }}
+          repository: HDFGroup/hdf5
+      - name: Build and package
+        run: |
+          mkdir packing && mkdir build && cd build
+          cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="D:\a\prebuilds\prebuilds\packing" ../hdf5
+          cmake --build . --target install --config Release --parallel
+          cd ../packing && 7z a ../HDF5-${{ env.version }}-win.zip ./*
+      - name: Upload release asset
+        uses: svenstaro/upload-release-action@v2
+        with:
+          asset_name: HDF5-${{ env.version }}-win.zip
+          file: HDF5-${{ env.version }}-win.zip
+          overwrite: true
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: latest
+name: hdf5
+'on': workflow_dispatch

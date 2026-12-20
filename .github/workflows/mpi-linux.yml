@@ -1,5 +1,3 @@
-name: mpi-linux
-on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
@@ -65,3 +63,5 @@ jobs:
           - ubuntu-26.04-arm
         version:
           - 5.0.11
+name: mpi-linux
+'on': workflow_dispatch

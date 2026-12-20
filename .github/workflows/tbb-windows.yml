@@ -1,5 +1,3 @@
-name: tbb-windows
-on: workflow_dispatch
 jobs:
   tbb-windows-mingw:
     runs-on: windows-2025
@@ -11,9 +9,9 @@ jobs:
       - name: Checkout oneTBB
         uses: actions/checkout@v7
         with:
-          repository: uxlfoundation/oneTBB
-          ref: ${{ matrix.version }}
           path: oneTBB
+          ref: ${{ matrix.version }}
+          repository: uxlfoundation/oneTBB
       - name: Build and package
         run: |
           mkdir build && cd build
@@ -49,9 +47,9 @@ jobs:
       - name: Checkout oneTBB
         uses: actions/checkout@v7
         with:
-          repository: uxlfoundation/oneTBB
-          ref: ${{ matrix.version }}
           path: oneTBB
+          ref: ${{ matrix.version }}
+          repository: uxlfoundation/oneTBB
       - name: Build and package
         run: |
           mkdir build && cd build
@@ -73,3 +71,5 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
+name: tbb-windows
+'on': workflow_dispatch

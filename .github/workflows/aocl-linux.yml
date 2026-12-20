@@ -1,5 +1,3 @@
-name: aocl-linux
-on: workflow_dispatch
 env:
   ARCHIVE: ''
 jobs:
@@ -13,9 +11,9 @@ jobs:
       - name: Checkout AOCL
         uses: actions/checkout@v7
         with:
-          repository: amd/aocl
-          ref: 6.0.1
           path: aocl-source
+          ref: 6.0.1
+          repository: amd/aocl
       - name: Set archive name
         run: |
           echo "ARCHIVE=aocl-${{ matrix.os }}.tar.gz" >> "$GITHUB_ENV"
@@ -63,3 +61,5 @@ jobs:
         os:
           - ubuntu-24.04
           - ubuntu-26.04
+name: aocl-linux
+'on': workflow_dispatch

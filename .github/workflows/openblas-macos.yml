@@ -1,25 +1,13 @@
-name: openblas-macos
-on: workflow_dispatch
 jobs:
   openblas-macos:
-    strategy:
-      matrix:
-        os:
-          [
-            macos-15-large,
-            macos-15-xlarge,
-            macos-26-large,
-            macos-26-xlarge,
-          ]
-        version: [ 0.3.34 ]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
-          repository: xianyi/OpenBLAS
-          ref: v${{ matrix.version }}
           path: OpenBLAS-${{ matrix.version }}
+          ref: v${{ matrix.version }}
+          repository: xianyi/OpenBLAS
       - name: Build and package
         run: |
           cd OpenBLAS-${{ matrix.version }}
@@ -37,8 +25,19 @@ jobs:
       - name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: OpenBLAS-${{ matrix.version }}-${{ matrix.os }}.tar.gz
           asset_name: OpenBLAS-${{ matrix.version }}-${{ matrix.os }}.tar.gz
-          tag: latest
+          file: OpenBLAS-${{ matrix.version }}-${{ matrix.os }}.tar.gz
           overwrite: true
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: latest
+    strategy:
+      matrix:
+        os:
+          - macos-15-large
+          - macos-15-xlarge
+          - macos-26-large
+          - macos-26-xlarge
+        version:
+          - 0.3.34
+name: openblas-macos
+'on': workflow_dispatch

@@ -1,12 +1,3 @@
-name: openblas-linux
-on:
-  workflow_dispatch:
-    inputs:
-      num_threads:
-        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
-        required: false
-        default: default
-        type: string
 env:
   ARCHIVE: ''
 jobs:
@@ -16,12 +7,12 @@ jobs:
       - name: Checkout OpenBLAS
         uses: actions/checkout@v7
         with:
-          repository: xianyi/OpenBLAS
-          ref: v${{ matrix.version }}
           path: OpenBLAS-${{ matrix.version }}
-      - name: Build and package
-        env:
+          ref: v${{ matrix.version }}
+          repository: xianyi/OpenBLAS
+      - env:
           NUM_THREADS: ${{ inputs.num_threads == 'default' && '12' || inputs.num_threads }}
+        name: Build and package
         run: |
           cd OpenBLAS-${{ matrix.version }}
           sed -i 's/# DYNAMIC_ARCH = 1/DYNAMIC_ARCH = 1/g' Makefile.rule
@@ -40,14 +31,14 @@ jobs:
           export ARCHIVE=OpenBLAS-${{ matrix.version }}-${{ matrix.os }}-${{ matrix.indexing }}.tar.gz
           echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
           tar czf ../$ARCHIVE lib*.*
-      - name: Upload build artifact
-        if: ${{ inputs.num_threads != 'default' }}
+      - if: ${{ inputs.num_threads != 'default' }}
+        name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARCHIVE }}
           path: ${{ env.ARCHIVE }}
-      - name: Upload release asset
-        if: ${{ inputs.num_threads == 'default' }}
+      - if: ${{ inputs.num_threads == 'default' }}
+        name: Upload release asset
         uses: svenstaro/upload-release-action@v2
         with:
           asset_name: ${{ env.ARCHIVE }}
@@ -69,3 +60,12 @@ jobs:
           - ubuntu-26.04-arm
         version:
           - 0.3.34
+name: openblas-linux
+'on':
+  workflow_dispatch:
+    inputs:
+      num_threads:
+        default: default
+        description: Number of threads ("default" builds with 12 and releases, anything else uploads artifacts)
+        required: false
+        type: string
