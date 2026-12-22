@@ -73,5 +73,6 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
+          - v2023.3.0
 name: tbb-unix
 'on': workflow_dispatch

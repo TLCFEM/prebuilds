@@ -41,6 +41,7 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
+          - v2023.3.0
   tbb-windows-msvc:
     runs-on: windows-2025
     steps:
@@ -71,5 +72,6 @@ jobs:
         version:
           - v2023.1.0
           - v2023.2.0
+          - v2023.3.0
 name: tbb-windows
 'on': workflow_dispatch
