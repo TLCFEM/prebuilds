@@ -4,7 +4,7 @@ This repository contains a few prebuilt libraries.
 
 - HDF5 version 2.2.0
 - TBB version 2023.3.0
-- VTK version 9.7.2
+- VTK version 9.7.3
 - OpenBLAS version 0.3.34
 - mimalloc 3.4.3
 - aocl 6.0.1

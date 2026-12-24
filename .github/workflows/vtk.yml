@@ -1,8 +1,8 @@
 env:
   major: '9'
   minor: '7'
-  patch: '2'
-  version: 9.7.2
+  patch: '3'
+  version: 9.7.3
 jobs:
   vtk-linux:
     runs-on: ${{ matrix.os }}
