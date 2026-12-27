@@ -2,7 +2,7 @@
 
 This repository contains a few prebuilt libraries.
 
-- HDF5 version 2.2.0
+- HDF5 version 2.3.1
 - TBB version 2023.3.0
 - VTK version 9.7.3
 - OpenBLAS version 0.3.34
